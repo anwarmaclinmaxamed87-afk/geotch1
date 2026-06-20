@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About Us | ECO-CORE DEVELOPERS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#10243E;
+  --navy-light:#1a3a5c;
+  --teal:#0F4C5C;
+  --green:#2E8B57;
+  --amber:#C8862D;
+  --amber-light:#e0a85c;
+  --white:#FFFFFF;
+  --off-white:#F7F8FA;
+  --light-gray:#EEF1F4;
+  --dark:#13202F;
+  --gray:#697788;
+  --gray-light:#e3e7ec;
+  --border:#e7eaee;
+  --font-display:'Poppins',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --tr:0.35s cubic-bezier(0.16,1,0.3,1);
+  --shadow-sm:0 2px 8px rgba(16,36,62,0.06);
+  --shadow-md:0 12px 32px rgba(16,36,62,0.08);
+  --shadow-lg:0 30px 70px rgba(16,36,62,0.12);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-body);color:var(--dark);background:var(--white);overflow-x:hidden;line-height:1.65}
+img{max-width:100%;display:block;background:linear-gradient(135deg,#e8edf2,#dde6ec)}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15}
+
+.eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);font-family:var(--font-display);display:flex;align-items:center;gap:0.6rem}
+.eyebrow::before{content:'';width:0;height:1.5px;background:var(--amber);transition:width 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.active .eyebrow::before,.reveal-left.active .eyebrow::before,.reveal-right.active .eyebrow::before{width:24px}
+.section-title{font-size:clamp(1.9rem,3.5vw,2.85rem);font-weight:700;color:var(--navy);margin:0.6rem 0 1.2rem;letter-spacing:-0.02em}
+.section-title em{font-style:normal;color:var(--amber)}
+.section-sub{font-size:0.97rem;color:var(--gray);max-width:560px;line-height:1.85}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--off-white)}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:3px}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;transition:var(--tr);padding:1.3rem 0;background:rgba(255,255,255,0)}
+#navbar.scrolled{background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);padding:0.8rem 0;box-shadow:0 2px 24px rgba(16,36,62,0.06)}
+#navbar.solid{background:rgba(255,255,255,0.98);padding:0.8rem 0;box-shadow:0 2px 16px rgba(16,36,62,0.05)}
+.nav-container{max-width:1400px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.nav-logo{display:flex;align-items:center;gap:0.85rem;cursor:pointer}
+.logo-mark{width:40px;height:40px;background:var(--navy);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:0.95rem;color:var(--white);flex-shrink:0}
+.logo-text{font-family:var(--font-display);font-weight:800;font-size:0.95rem;color:var(--navy);line-height:1.1}
+.logo-text span{display:block;font-weight:400;font-size:0.58rem;letter-spacing:0.16em;color:var(--gray);text-transform:uppercase;margin-top:1px}
+#navbar:not(.scrolled):not(.solid) .logo-text{color:var(--white)}
+#navbar:not(.scrolled):not(.solid) .logo-text span{color:rgba(255,255,255,0.6)}
+#navbar:not(.scrolled):not(.solid) .logo-mark{background:var(--amber);color:var(--navy)}
+.nav-links{display:flex;align-items:center;gap:0.1rem}
+.nav-links a{font-family:var(--font-display);font-size:0.78rem;font-weight:500;color:var(--navy);padding:0.5rem 0.85rem;transition:var(--tr);letter-spacing:0.02em;position:relative}
+#navbar:not(.scrolled):not(.solid) .nav-links a{color:rgba(255,255,255,0.85)}
+.nav-links a::after{content:'';position:absolute;bottom:0.1rem;left:50%;right:50%;height:2px;background:var(--amber);transition:var(--tr)}
+.nav-links a:hover,.nav-links a.active{color:var(--amber)}
+#navbar:not(.scrolled):not(.solid) .nav-links a:hover{color:var(--amber-light)}
+.nav-links a:hover::after,.nav-links a.active::after{left:0.85rem;right:0.85rem}
+.lang-switch{display:flex;align-items:center;gap:0;border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-left:0.5rem}
+#navbar:not(.scrolled):not(.solid) .lang-switch{border-color:rgba(255,255,255,0.3)}
+.lang-btn{font-family:var(--font-display);font-size:0.68rem;font-weight:700;padding:0.32rem 0.7rem;cursor:pointer;background:transparent;border:none;color:var(--gray);letter-spacing:0.04em;transition:var(--tr)}
+#navbar:not(.scrolled):not(.solid) .lang-btn{color:rgba(255,255,255,0.6)}
+.lang-btn.active{background:var(--amber);color:var(--white)}
+.nav-cta{background:var(--navy)!important;color:var(--white)!important;padding:0.6rem 1.4rem!important;border-radius:6px!important;font-weight:700!important;font-size:0.78rem!important;margin-left:0.5rem}
+.nav-cta:hover{background:var(--amber)!important;transform:translateY(-1px);box-shadow:0 6px 20px rgba(200,134,45,0.3)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--navy);border-radius:2px;transition:var(--tr)}
+#navbar:not(.scrolled):not(.solid) .hamburger span{background:var(--white)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--white);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--navy);transition:var(--tr)}
+.mobile-menu a:hover{color:var(--amber)}
+.mobile-close{position:absolute;top:1.5rem;right:2rem;font-size:1.4rem;color:var(--navy);cursor:pointer;background:none;border:none}
+
+/* PAGE HERO */
+.page-hero{background:var(--navy);padding:9.5rem 2.5rem 5.5rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:0;right:0;width:55%;height:100%;background:radial-gradient(ellipse at 85% 30%,rgba(200,134,45,0.12) 0%,transparent 65%)}
+.page-hero-inner{max-width:1400px;margin:0 auto;position:relative;z-index:2}
+.page-hero-title{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:var(--white);margin-bottom:0.75rem;letter-spacing:-0.02em;line-height:1.08}
+.page-hero-title em{font-style:normal;color:var(--amber)}
+.page-hero-sub{font-size:1rem;color:rgba(255,255,255,0.65);max-width:500px;line-height:1.8;margin-bottom:1.5rem}
+.breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.72rem;color:rgba(255,255,255,0.4);letter-spacing:0.06em;text-transform:uppercase}
+.breadcrumb a{color:rgba(255,255,255,0.55);transition:var(--tr)}
+.breadcrumb a:hover{color:var(--amber)}
+.breadcrumb .sep{color:rgba(255,255,255,0.2)}
+
+section{padding:6rem 0}
+.container{max-width:1400px;margin:0 auto;padding:0 2.5rem}
+.section-header{margin-bottom:3.5rem}
+.section-header.center{text-align:center}
+.section-header.center .section-sub{margin:0 auto}
+.section-header.center .eyebrow{justify-content:center}
+
+.btn-primary{display:inline-flex;align-items:center;gap:0.55rem;background:var(--navy);color:var(--white);font-family:var(--font-display);font-weight:600;font-size:0.84rem;padding:0.85rem 1.9rem;border-radius:6px;transition:var(--tr);border:none;cursor:pointer;letter-spacing:0.01em;position:relative;overflow:hidden}
+.btn-primary:hover{background:var(--amber);transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,134,45,0.3)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.55rem;background:transparent;color:var(--white);font-family:var(--font-display);font-weight:600;font-size:0.84rem;padding:0.85rem 1.9rem;border-radius:6px;border:1.5px solid rgba(255,255,255,0.3);transition:var(--tr)}
+.btn-outline:hover{border-color:var(--amber);color:var(--amber)}
+.btn-outline-dark{display:inline-flex;align-items:center;gap:0.55rem;background:transparent;color:var(--navy);font-family:var(--font-display);font-weight:600;font-size:0.84rem;padding:0.85rem 1.9rem;border-radius:6px;border:1.5px solid var(--border);transition:var(--tr)}
+.btn-outline-dark:hover{border-color:var(--amber);color:var(--amber)}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;color:var(--navy);font-family:var(--font-display);font-weight:600;font-size:0.82rem;transition:var(--tr);letter-spacing:0.01em}
+.btn-ghost:hover{color:var(--amber);gap:0.8rem}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal-left.active{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal-right.active{opacity:1;transform:translateX(0)}
+
+img.img-reveal-target{transform:scale(1.12);transition:transform 1.3s cubic-bezier(0.16,1,0.3,1)}
+.img-reveal.active img.img-reveal-target{transform:scale(1)}
+.img-reveal{overflow:hidden;position:relative}
+
+footer{background:var(--navy);color:rgba(255,255,255,0.6);padding:4.5rem 0 0}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:3.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.footer-brand p{font-size:0.83rem;color:rgba(255,255,255,0.5);line-height:1.8;margin:1rem 0 1.75rem;max-width:280px}
+.footer-social{display:flex;gap:0.5rem}
+.footer-social a{width:34px;height:34px;border-radius:6px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);font-size:0.78rem;transition:var(--tr)}
+.footer-social a:hover{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.footer-col-title{font-family:var(--font-display);font-weight:700;font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.25rem}
+.footer-col ul{display:flex;flex-direction:column;gap:0.65rem}
+.footer-col ul li a{font-size:0.83rem;color:rgba(255,255,255,0.55);transition:var(--tr)}
+.footer-col ul li a:hover{color:var(--amber)}
+.footer-bottom{padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.35)}
+.footer-bottom-links{display:flex;gap:1.5rem}
+.footer-bottom-links a{font-size:0.78rem;color:rgba(255,255,255,0.35);transition:var(--tr)}
+.footer-bottom-links a:hover{color:var(--amber)}
+#backTop{position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;border-radius:8px;background:var(--navy);color:var(--white);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:var(--tr);opacity:0;transform:translateY(10px);pointer-events:none;z-index:500;box-shadow:var(--shadow-md)}
+#backTop.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+#backTop:hover{background:var(--amber)}
+#scrollProgress{position:fixed;top:0;left:0;height:2px;background:var(--amber);z-index:1001;width:0%}
+
+@media(max-width:1100px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){section{padding:4rem 0}.nav-links{display:none}.hamburger{display:flex}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}}
+
+.about-intro{padding:6rem 0;background:var(--off-white)}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.ai-img{border-radius:12px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-lg);position:relative}
+.ai-badge{position:absolute;bottom:2rem;left:-1.5rem;background:var(--navy);color:var(--white);padding:1.25rem 1.5rem;border-radius:10px;text-align:center;box-shadow:var(--shadow-lg)}
+.ai-badge .big{font-family:var(--font-display);font-size:1.9rem;font-weight:800;color:var(--amber);display:block;line-height:1}
+.ai-badge .small{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;margin-top:0.2rem}
+.stats-band{background:var(--navy);padding:4rem 0}
+.sb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.sb-item{text-align:center;padding:1.5rem;border-radius:10px;background:rgba(255,255,255,0.04)}
+.sb-num{font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--amber);line-height:1}
+.sb-label{font-size:0.68rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.13em;margin-top:0.4rem}
+.timeline{position:relative;padding-left:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:0.4rem;bottom:0;width:2px;background:linear-gradient(var(--amber),var(--border))}
+.tl-item{position:relative;padding-bottom:2.25rem;padding-left:1rem}
+.tl-item::before{content:'';position:absolute;left:-2.9rem;top:0.3rem;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(200,134,45,0.15)}
+.tl-year{font-family:var(--font-display);font-weight:800;font-size:0.78rem;color:var(--amber);letter-spacing:0.06em;margin-bottom:0.3rem}
+.tl-title{font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:var(--navy);margin-bottom:0.3rem}
+.tl-desc{font-size:0.82rem;color:var(--gray);line-height:1.7}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.val-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:var(--tr)}
+.val-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:transparent}
+.val-icon{font-size:1.2rem;color:var(--amber);margin-bottom:0.85rem}
+.val-title{font-family:var(--font-display);font-weight:700;font-size:0.9rem;color:var(--navy);margin-bottom:0.4rem}
+.val-desc{font-size:0.8rem;color:var(--gray);line-height:1.65}
+@media(max-width:900px){.ai-grid{grid-template-columns:1fr}.ai-img{display:none}.sb-grid{grid-template-columns:repeat(2,1fr)}.values-grid{grid-template-columns:1fr}}
+.nav-links a{padding:0.5rem 0.65rem;font-size:0.74rem}</style>
+</head>
+<body>
+<div id="scrollProgress"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()"><i class="fas fa-times"></i></button>
+  <a href="index.html"><span data-en="Home" data-so="Guriga">Home</span></a><a href="about.html"><span data-en="About" data-so="Naga">About</span></a><a href="services.html"><span data-en="Services" data-so="Adeegyada">Services</span></a><a href="industries.html"><span data-en="Industries" data-so="Warshadaha">Industries</span></a><a href="projects.html"><span data-en="Projects" data-so="Mashaariicda">Projects</span></a><a href="diaspora.html"><span data-en="Diaspora" data-so="Qurbaha">Diaspora</span></a><a href="team.html"><span data-en="Team" data-so="Kooxda">Team</span></a><a href="sustainability.html"><span data-en="Sustainability" data-so="Waara">Sustainability</span></a><a href="careers.html"><span data-en="Careers" data-so="Shaqooyinka">Careers</span></a>
+  <a href="contact.html" style="background:var(--navy);color:var(--white);padding:0.7rem 2rem;border-radius:6px;font-weight:700;font-size:0.82rem"><span data-en="Request Consultation" data-so="Codsiga Talo-bixin">Request Consultation</span></a>
+</div>
+<nav id="navbar" class=" solid">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">EC</div>
+      <div class="logo-text">ECO-CORE DEVELOPERS<span data-en="Engineering Excellence · Mogadishu" data-so="Heer Sare Injineernimo · Muqdisho">Engineering Excellence · Mogadishu</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"><span data-en="Home" data-so="Guriga">Home</span></a><a href="about.html" class="active"><span data-en="About" data-so="Naga">About</span></a><a href="services.html"><span data-en="Services" data-so="Adeegyada">Services</span></a><a href="industries.html"><span data-en="Industries" data-so="Warshadaha">Industries</span></a><a href="projects.html"><span data-en="Projects" data-so="Mashaariicda">Projects</span></a><a href="diaspora.html"><span data-en="Diaspora" data-so="Qurbaha">Diaspora</span></a><a href="team.html"><span data-en="Team" data-so="Kooxda">Team</span></a><a href="sustainability.html"><span data-en="Sustainability" data-so="Waara">Sustainability</span></a><a href="careers.html"><span data-en="Careers" data-so="Shaqooyinka">Careers</span></a>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="so" onclick="setLang('so')">SO</button>
+      </div>
+      <a href="contact.html" class="nav-cta "><span data-en="Consultation" data-so="La-tashi">Consultation</span></a>
+    </div>
+    <div class="hamburger" onclick="openMobile()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-hero"><div class="page-hero-inner">
+  <div class="breadcrumb" style="margin-bottom:1.5rem"><a href="index.html">Home</a><span class="sep">/</span><span>About</span></div>
+  <div class="eyebrow" style="margin-bottom:0.75rem" data-en="About ECO-CORE" data-so="Ku Saabsan ECO-CORE">About ECO-CORE</div>
+  <div class="page-hero-title"><span data-en="Our Story & " data-so="Sheekadeenna & ">Our Story & </span><em data-en="Mission" data-so="Hadafkeena">Mission</em></div>
+  <p class="page-hero-sub" data-en="15 years of building Somalia's future, one structure at a time." data-so="15 sano oo dhisaya mustaqbalka Soomaaliya, dhismo dhismo ah.">15 years of building Somalia's future, one structure at a time.</p>
+</div></div>
+
+<div class="about-intro">
+  <div class="container">
+    <div class="ai-grid">
+      <div class="ai-img img-reveal reveal-left">
+        <img class="img-reveal-target" src="https://picsum.photos/seed/engineer1/800/1000" alt="Engineering"/>
+        <div class="ai-badge"><span class="big">15+</span><span class="small" data-en="Years of Excellence" data-so="Sano Heer Sare ah">Years of Excellence</span></div>
+      </div>
+      <div class="reveal-right">
+        <div class="eyebrow" data-en="Who We Are" data-so="Yahay Annaga">Who We Are</div>
+        <h2 class="section-title"><span data-en="Pioneering " data-so="Hormuud ka ah ">Pioneering </span><em data-en="Sustainable" data-so="Waara">Sustainable</em><span data-en=" Construction in Somalia" data-so=" Dhismaha Soomaaliya">  Construction in Somalia</span></h2>
+        <p class="section-sub" style="margin-bottom:1.25rem" data-en="Founded in 2009, ECO-CORE DEVELOPERS was established with one mission: deliver world-class construction and engineering services tailored to Somalia's unique environment, culture, and development needs." data-so="La aasaasay 2009, ECO-CORE DEVELOPERS waxay leedahay hal hadaf: bixinta adeegyo dhisme iyo injineernimo heer caalami ah oo ku habboon deegaanka Soomaaliya.">Founded in 2009, ECO-CORE DEVELOPERS was established with one mission: deliver world-class construction and engineering services tailored to Somalia's unique environment, culture, and development needs.</p>
+        <p style="font-size:0.85rem;color:var(--gray);line-height:1.8;margin-bottom:2rem" data-en="Over 15 years, we have grown from a small civil works contractor into one of Somalia's most trusted multidisciplinary construction groups — with $240M+ in delivered project value." data-so="Muddo 15 sano ah, waxaan ka soo koray shaqo yar oo dhismo ah una noqonay hal koox dhismo ee laga aamini karo Soomaaliya — leh qiimo mashruuc oo dhaafsiisan $240M+.">Over 15 years, we have grown from a small civil works contractor into one of Somalia's most trusted multidisciplinary construction groups — with $240M+ in delivered project value.</p>
+        <a href="contact.html" class="btn-primary" style="background:var(--navy);color:var(--white)"><i class="fas fa-paper-plane"></i> <span data-en="Work With Us" data-so="Nala Shaqee">Work With Us</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-band">
+  <div class="container">
+    <div class="sb-grid">
+      <div class="sb-item reveal"><div class="sb-num">120+</div><div class="sb-label" data-en="Projects" data-so="Mashaariic">Projects</div></div>
+      <div class="sb-item reveal"><div class="sb-num">85+</div><div class="sb-label" data-en="Clients" data-so="Macaamiil">Clients</div></div>
+      <div class="sb-item reveal"><div class="sb-num">12</div><div class="sb-label" data-en="Cities" data-so="Magaalooyin">Cities</div></div>
+      <div class="sb-item reveal"><div class="sb-num">150+</div><div class="sb-label" data-en="Team" data-so="Kooxda">Team</div></div>
+    </div>
+  </div>
+</div>
+
+<section style="background:var(--white)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start">
+      <div class="reveal-left">
+        <div class="eyebrow" data-en="Our Journey" data-so="Safarkeena">Our Journey</div>
+        <h2 class="section-title"><span data-en="How We " data-so="Sidaan u ">How We </span><em data-en="Grew" data-so="Korreyay">Grew</em></h2>
+        <div class="timeline" style="margin-top:2rem">
+          <div class="tl-item"><div class="tl-year">2009</div><div class="tl-title" data-en="Company Founded" data-so="Shirkadda La Aasaasay">Company Founded</div><div class="tl-desc" data-en="ECO-CORE established in Mogadishu with a team of 8 engineers." data-so="ECO-CORE waxaa lagu aasaasay Muqdisho oo leh koox 8 injineer ah.">ECO-CORE established in Mogadishu with a team of 8 engineers.</div></div>
+          <div class="tl-item"><div class="tl-year">2013</div><div class="tl-title" data-en="First Major Commercial Project" data-so="Mashruuca Ganacsiga Ugu Horeeya">First Major Commercial Project</div><div class="tl-desc" data-en="Delivered our first 6-story commercial building in Hamarweyne." data-so="Waxaan dhisnay dhismaha ugu horeeya oo 6 dabaq ah ee Hamarweyne.">Delivered our first 6-story commercial building in Hamarweyne.</div></div>
+          <div class="tl-item"><div class="tl-year">2016</div><div class="tl-title" data-en="Infrastructure Division Launched" data-so="La Bilaabay Qaybta Kaabayaasha">Infrastructure Division Launched</div><div class="tl-desc" data-en="Expanded into road construction across South Somalia." data-so="Waxaan ku darnay dhismaha wadooyinka Koonfurta Soomaaliya.">Expanded into road construction across South Somalia.</div></div>
+          <div class="tl-item"><div class="tl-year">2019</div><div class="tl-title" data-en="ISO 9001 Certification" data-so="Caddaynta ISO 9001">ISO 9001 Certification</div><div class="tl-desc" data-en="Achieved international quality management certification." data-so="Waxaan helnay caddaynta caalamiga ah ee maaraynta tayada.">Achieved international quality management certification.</div></div>
+          <div class="tl-item" style="padding-bottom:0"><div class="tl-year">2025</div><div class="tl-title" data-en="150+ Team & Expanding" data-so="150+ Kooxda & Sii Balaadhinaya">150+ Team & Expanding</div><div class="tl-desc" data-en="Operating across 12 cities with $240M+ in delivered value." data-so="Ka shaqeynaya 12 magaalo oo leh qiimo $240M+.">Operating across 12 cities with $240M+ in delivered value.</div></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="eyebrow" data-en="Core Values" data-so="Qiyamka Aasaasiga ah">Core Values</div>
+        <h2 class="section-title"><span data-en="What We " data-so="Waxaan ">What We </span><em data-en="Stand For" data-so="U Taagannahay">Stand For</em></h2>
+        <div class="values-grid" style="margin-top:1.5rem">
+          <div class="val-card"><div class="val-icon"><i class="fas fa-shield-alt"></i></div><div class="val-title" data-en="Integrity" data-so="Daacadnimo">Integrity</div><div class="val-desc" data-en="Transparent with clients and communities — no hidden costs." data-so="Cad macaamiisha iyo bulshooyinka — kharash qarsoon ma jiraan.">Transparent with clients and communities — no hidden costs.</div></div>
+          <div class="val-card"><div class="val-icon"><i class="fas fa-users"></i></div><div class="val-title" data-en="People First" data-so="Dadka Marka Hore">People First</div><div class="val-desc" data-en="We invest in our team and create local employment." data-so="Waxaan ku maalgalinaa kooxdeena oo abuurta shaqo maxalli ah.">We invest in our team and create local employment.</div></div>
+          <div class="val-card"><div class="val-icon"><i class="fas fa-microchip"></i></div><div class="val-title" data-en="Innovation" data-so="Hal-abuur">Innovation</div><div class="val-desc" data-en="BIM, drone surveys and AI scheduling keep projects on track." data-so="BIM, sahanka drone-ka iyo jadwalka AI waxay xajiyaan mashaariicda.">BIM, drone surveys and AI scheduling keep projects on track.</div></div>
+          <div class="val-card"><div class="val-icon"><i class="fas fa-seedling"></i></div><div class="val-title" data-en="Sustainability" data-so="Waarista">Sustainability</div><div class="val-desc" data-en="Green building principles embedded from the design brief." data-so="Mabaadiida dhismaha cagaaran waxay ku dhex jiraan naqshadda.">Green building principles embedded from the design brief.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.25rem">
+          <div class="logo-mark">EC</div>
+          <div class="logo-text" style="color:var(--white)">ECO-CORE DEVELOPERS<span>Engineering Excellence · Mogadishu</span></div>
+        </div>
+        <p>Somalia's trusted partner for construction, real estate, and infrastructure. Built on quality. Driven by purpose. Est. 2009.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><div class="footer-col-title">Navigation</div><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="projects.html">Projects</a></li><li><a href="team.html">Team</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><div class="footer-col-title">Services</div><ul><li><a href="services.html">Residential</a></li><li><a href="services.html">Commercial</a></li><li><a href="services.html">Architecture</a></li><li><a href="services.html">Infrastructure</a></li><li><a href="services.html">Project Management</a></li><li><a href="services.html">Consulting</a></li></ul></div>
+      <div class="footer-col"><div class="footer-col-title">Contact</div><ul><li><a href="#">Mogadishu, Somalia</a></li><li><a href="tel:+252612345678">+252 61 234 5678</a></li><li><a href="mailto:info@ecocoredevelopers.so">info@ecocoredevelopers.so</a></li><li><a href="#">WhatsApp Us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ECO-CORE DEVELOPERS. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+  </div>
+</footer>
+<button id="backTop"><i class="fas fa-arrow-up"></i></button>
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+  const bt=document.getElementById('backTop');
+  if(bt)bt.classList.toggle('visible',window.scrollY>400);
+  const sp=document.getElementById('scrollProgress');
+  if(sp){const h=document.documentElement;sp.style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';}
+});
+function openMobile(){document.getElementById('mobileMenu').classList.add('open');document.body.style.overflow='hidden';}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');document.body.style.overflow='';}
+const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('active');ro.unobserve(en.target);}});},{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.img-reveal').forEach(el=>ro.observe(el));
+const bt=document.getElementById('backTop');
+if(bt)bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+function setLang(lang){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent = lang==='so' ? el.dataset.so : el.dataset.en;
+  });
+  localStorage.setItem('ecocore_lang', lang);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const saved = localStorage.getItem('ecocore_lang') || 'en';
+  setLang(saved);
+});
+</script>
+</body>
+</html>
